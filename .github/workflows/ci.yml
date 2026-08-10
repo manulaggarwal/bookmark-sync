@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Compile check
+        run: python3 -m py_compile bookmark-sync.py
+
+      - name: Run tests
+        run: python3 bookmark_sync_test.py
+
+      - name: Version consistency
+        run: |
+          SCRIPT_VERSION=$(python3 -c "
+          import re
+          with open('bookmark-sync.py') as f:
+              for line in f:
+                  m = re.search(r'Version: (\S+)', line)
+                  if m:
+                      print(m.group(1))
+                      break
+          ")
+          FLAG_VERSION=$(python3 bookmark-sync.py --version 2>/dev/null | awk '{print $2}' || echo "no-version")
+          if [ "$SCRIPT_VERSION" != "$FLAG_VERSION" ]; then
+            echo "ERROR: docstring says $SCRIPT_VERSION but --version says $FLAG_VERSION"
+            exit 1
+          fi
+          echo "Version consistent: $SCRIPT_VERSION"

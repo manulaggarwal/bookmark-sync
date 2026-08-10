@@ -1,0 +1,121 @@
+# Bookmark Sync Configuration
+# Copy this to config.yaml and customize for your setup
+
+# ============================================
+# REQUIRED SETTINGS
+# ============================================
+
+# Your xurl app name (get from: xurl app list)
+xurl_app: "your-app-name-here"
+
+# ============================================
+# OPTIONAL SETTINGS
+# ============================================
+
+# Path to your Obsidian vault (leave empty to skip note generation)
+# vault_path: "~/Documents/MyVault"
+vault_path: ""
+
+# Subdirectory inside vault for bookmark notes
+bookmarks_subdir: "Bookmarks"
+
+# State file location (tracks which bookmarks have been processed)
+state_file: "bookmark-state.json"
+
+# Number of bookmarks to fetch per sync (max 100)
+fetch_count: 100
+
+# ============================================
+# STALENESS DETECTION
+# ============================================
+
+# Flag bookmarks older than this many months (supports fractions like 4.5)
+stale_after_months: 6
+
+# Categories that never expire (won't be flagged as stale)
+# NOTE: Keep "Miscellaneous" here — uncategorized bookmarks land there by default.
+timeless_categories:
+  - "Miscellaneous"
+  - "Reference"
+
+# ============================================
+# CATEGORIZATION RULES
+# ============================================
+
+# Define your own keyword-based categories.
+# Format: keywords to match → categories to assign
+# search_text: true = also search in post text, not just title
+#
+# Tips:
+# - Matching is case-insensitive with word boundaries
+# - Add plurals separately ("course" and "courses")
+# - Multi-word keywords match as phrases ("machine learning")
+# - Categories sort by match count: strongest match becomes the primary folder
+
+keyword_rules:
+  - keywords: ["artificial intelligence", "machine learning", "llm", "large language model",
+      "neural network", "transformer", "embedding", "fine-tune", "fine-tuning",
+      "inference", "prompt", "agent", "agentic", "rag"]
+    categories: ["AI & Machine Learning"]
+    search_text: true
+
+  - keywords: ["python", "javascript", "typescript", "rust", "golang", "react", "api",
+      "programming", "developer", "open source", "open-source", "repository",
+      "refactor", "compiler", "database", "sql"]
+    categories: ["Programming & Development"]
+    search_text: true
+
+  - keywords: ["productivity", "workflow", "automation", "note-taking", "second brain",
+      "zettelkasten", "knowledge management", "obsidian", "notion", "todo"]
+    categories: ["Productivity & Knowledge Management"]
+    search_text: true
+
+  - keywords: ["course", "lecture", "tutorial", "roadmap", "curriculum", "textbook",
+      "learn", "learning", "study", "guide"]
+    categories: ["Learning & Courses"]
+    search_text: true
+
+  - keywords: ["startup", "founder", "entrepreneur", "saas", "revenue", "pricing",
+      "go-to-market", "marketing", "business model", "fundraising"]
+    categories: ["Business & Startups"]
+    search_text: true
+
+  - keywords: ["career", "salary", "hiring", "interview", "resume", "promotion",
+      "investing", "personal finance", "budgeting", "retirement"]
+    categories: ["Career & Finance"]
+    search_text: true
+
+  - keywords: ["design", "user interface", "user experience", "typography", "figma",
+      "css", "accessibility", "design system"]
+    categories: ["Design & UX"]
+    search_text: true
+
+  - keywords: ["security", "privacy", "encryption", "vulnerability", "exploit",
+      "authentication", "hardening", "threat model", "zero trust"]
+    categories: ["Security & Privacy"]
+    search_text: true
+
+  - keywords: ["hardware", "gpu", "cpu", "raspberry pi", "microcontroller", "laptop",
+      "keyboard", "peripheral", "benchmark"]
+    categories: ["Hardware & Devices"]
+    search_text: true
+
+  - keywords: ["health", "fitness", "sleep", "nutrition", "exercise", "meditation",
+      "habit", "focus", "burnout"]
+    categories: ["Health & Habits"]
+    search_text: true
+
+  - keywords: ["film", "movie", "television", "podcast", "music", "gaming",
+      "video game", "documentary"]
+    categories: ["Entertainment & Media"]
+    search_text: true
+
+# ============================================
+# NOTES
+# ============================================
+
+# This tool does not store API keys or tokens in this file.
+# X API authentication is handled by xurl separately.
+#
+# The state file (bookmark-state.json) contains bookmark content
+# and is automatically restricted to owner-only permissions (0600).
